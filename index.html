@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amara Bank — Personal, Business & Corporate Banking</title>
+  <meta name="description" content="Amara Bank — personal, business & corporate banking. Current accounts, savings, cards, loans, mortgages, payments & treasury." />
+  <meta id="metaThemeColor" name="theme-color" content="#990f0f" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b10000'/%3E%3Ctext x='50%25' y='50%25' dy='.36em' text-anchor='middle' font-family='ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial' font-size='26' font-weight='700' fill='white'%3EAB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['ui-sans-serif','system-ui','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans','sans-serif'] },
+          colors: {
+            brand: {
+              DEFAULT:'#b10000',
+              50:'#ffe8e8',100:'#ffd1d1',200:'#ffa3a3',300:'#ff7575',400:'#ff4444',
+              500:'#e32222',600:'#dc2626',700:'#991b1b',800:'#7f1d1d',900:'#0b0b0b'
+            },
+            ink:'#111111'
+          },
+          boxShadow: { card:'0 8px 22px rgba(0,0,0,.09)' },
+          keyframes:{ fadeUp:{'0%':{opacity:0,transform:'translateY(8px)'},'100%':{opacity:1,transform:'translateY(0)'}} },
+          animation:{ fadeUp:'fadeUp .35s ease forwards' }
+        },
+        container: { center: true }
+      }
+    }
+  </script>
+  <style>
+    .focus-ring:focus { outline: 3px solid rgba(220,38,38,.55); outline-offset: 2px; }
+    .hero-grad { background: linear-gradient(180deg, #7f1212 0%, #5a0f0f 55%, #0b0b0b 100%); }
+    .dark .hero-grad { background: linear-gradient(180deg, #4a0b0b 0%, #2a0909 60%, #000000 100%); }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <script>
+    // ===== THEME BOOTSTRAP (runs ASAP to prevent flash) =====
+    (function() {
+      const KEY='color-theme';
+      const saved = localStorage.getItem(KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const html = document.documentElement;
+      const useDark = saved ? saved==='dark' : prefersDark;
+      html.classList.toggle('dark', useDark);
+      // set meta theme-color to match top surfaces
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', useDark ? '#000000' : '#990f0f');
+    })();
+  </script>
+</head>
+<body class="bg-white text-ink antialiased selection:bg-brand-100 selection:text-brand-900 dark:bg-black dark:text-zinc-100">
+
+  <!-- Skip link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus-ring absolute left-3 top-3 z-[1000] rounded bg-white px-3 py-1.5 text-xs dark:bg-zinc-900">Skip to content</a>
+
+  <!-- Top utility -->
+  <div class="sticky top-0 z-50 hidden w-full border-b border-slate-200/80 bg-white/90 backdrop-blur dark:bg-zinc-900/90 dark:border-zinc-800 lg:block">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-1.5 text-xs text-slate-600 dark:text-zinc-300">
+      <div class="flex items-center gap-5">
+        <button id="openSearch" class="inline-flex items-center gap-1 hover:text-brand-700 focus-ring" aria-haspopup="dialog" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Search
+        </button>
+        <a href="#branch" class="inline-flex items-center gap-1 hover:text-brand-700 focus-ring">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          Branches & ATMs
+        </a>
+        <a href="#security" class="hover:text-brand-700 focus-ring">Security</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="loginBtn" class="inline-flex items-center gap-1 hover:text-brand-700 focus-ring" aria-haspopup="menu" aria-expanded="false">
+          Log on <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <button id="themeToggle" class="rounded p-1.5 hover:bg-slate-100 focus-ring dark:hover:bg-zinc-800" aria-pressed="false" aria-label="Toggle dark mode">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+        <button onclick="openApply('personal-current')" class="rounded-lg bg-brand-700 px-3 py-1.5 font-medium text-white shadow hover:opacity-95 focus-ring">Open an account</button>
+      </div>
+    </div>
+
+    <!-- Login menu -->
+    <div id="loginMenu" class="invisible absolute right-[max(1rem,calc(50%-30rem))] z-50 mt-1 w-64 rounded-xl border border-slate-200 bg-white p-2 text-sm opacity-0 shadow-2xl transition dark:border-zinc-800 dark:bg-zinc-900">
+      <a class="block rounded px-3 py-2 hover:bg-slate-50 dark:hover:bg-zinc-800" href="#">Personal banking</a>
+      <a class="block rounded px-3 py-2 hover:bg-slate-50 dark:hover:bg-zinc-800" href="#">Business banking</a>
+      <a class="block rounded px-3 py-2 hover:bg-slate-50 dark:hover:bg-zinc-800" href="#">Corporate banking</a>
+      <a class="block rounded px-3 py-2 hover:bg-slate-50 dark:hover:bg-zinc-800" href="#">Wealth</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="z-40 border-b border-slate-200 bg-white dark:bg-zinc-900 dark:border-zinc-800">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5">
+      <div class="flex items-center gap-3">
+        <button id="mobileOpen" class="lg:hidden rounded p-2 hover:bg-slate-100 focus-ring dark:hover:bg-zinc-800" aria-controls="mobileNav" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#top" class="flex items-center gap-2 font-semibold tracking-tight focus-ring" aria-label="Amara Bank home">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" class="rounded border border-slate-300 shadow dark:border-zinc-700">
+            <rect width="28" height="28" rx="6" fill="#b10000"></rect>
+            <text x="50%" y="50%" dy=".36em" text-anchor="middle" font-family="ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial" font-weight="700" font-size="11" fill="#fff">AB</text>
+          </svg>
+          <span class="text-sm sm:text-base">Amara Bank</span>
+        </a>
+      </div>
+      <nav aria-label="Primary" class="hidden lg:block">
+        <ul class="flex items-center gap-5 text-[14px]">
+          <li><a class="hover:text-brand-700 focus-ring" href="#personal">Personal</a></li>
+          <li><a class="hover:text-brand-700 focus-ring" href="#business">Business</a></li>
+          <li><a class="hover:text-brand-700 focus-ring" href="#corporate">Corporate</a></li>
+          <li><a class="hover:text-brand-700 focus-ring" href="#help">Help</a></li>
+          <li><a class="hover:text-brand-700 focus-ring" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="openSearch2" class="hidden rounded p-2 hover:bg-slate-100 focus-ring lg:inline-flex dark:hover:bg-zinc-800" aria-label="Open search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="themeToggle2" class="hidden rounded p-1.5 hover:bg-slate-100 focus-ring lg:inline-flex dark:hover:bg-zinc-800" aria-pressed="false" aria-label="Toggle dark mode">
+          <span id="themeIcon2" aria-hidden="true">🌙</span>
+        </button>
+        <button onclick="openApply('personal-current')" class="hidden sm:inline-flex items-center rounded-lg bg-brand-700 px-3 py-1.5 text-xs font-semibold text-white shadow hover:opacity-95 focus-ring">Open account</button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobileNav" class="invisible fixed inset-0 z-40 h-[100dvh] w-full overflow-hidden opacity-0 transition-[opacity,visibility] duration-200" aria-hidden="true">
+      <div class="absolute inset-0 bg-black/40 dark:bg-black/60" aria-hidden="true"></div>
+      <aside class="ml-auto h-full w-72 max-w-[85%] translate-x-full bg-white p-4 shadow-2xl transition-transform duration-200 dark:bg-zinc-900" role="dialog" aria-modal="true" aria-label="Mobile Menu">
+        <div class="mb-4 flex items-center justify-between">
+          <span class="text-base font-semibold">Amara Bank</span>
+          <button id="mobileClose" class="rounded p-2 hover:bg-slate-100 focus-ring dark:hover:bg-zinc-800" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <nav>
+          <ul class="space-y-1.5 text-[14px]">
+            <li><a class="block rounded px-2 py-2 hover:bg-slate-100 dark:hover:bg-zinc-800" href="#personal">Personal</a></li>
+            <li><a class="block rounded px-2 py-2 hover:bg-slate-100 dark:hover:bg-zinc-800" href="#business">Business</a></li>
+            <li><a class="block rounded px-2 py-2 hover:bg-slate-100 dark:hover:bg-zinc-800" href="#corporate">Corporate</a></li>
+            <li><a class="block rounded px-2 py-2 hover:bg-slate-100 dark:hover:bg-zinc-800" href="#help">Help</a></li>
+            <li><a class="block rounded px-2 py-2 hover:bg-slate-100 dark:hover:bg-zinc-800" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="mt-4 border-t border-slate-200 pt-3 dark:border-zinc-800">
+          <div class="flex items-center justify-between">
+            <span class="text-sm">Dark mode</span>
+            <button id="themeToggleMobile" class="rounded border border-slate-300 px-3 py-1 text-xs hover:bg-slate-50 focus-ring dark:border-zinc-700 dark:hover:bg-zinc-800" aria-pressed="false">Toggle</button>
+          </div>
+          <button onclick="openApply('personal-current')" class="mt-3 w-full rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white shadow hover:opacity-95">Open account</button>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-grad text-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+      <div class="max-w-3xl" data-animate>
+        <p class="mb-2 text-[11px] uppercase tracking-[0.16em] text-white/80">Personal · Business · Corporate</p>
+        <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          Banking that fits everyday life — and bigger plans.
+        </h1>
+        <p class="mt-3 max-w-2xl text-[14px] leading-7 text-white/90">
+          Current accounts, savings, cards, lending and mortgages — plus business accounts, payments and corporate treasury.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <button onclick="openApply('personal-current')" class="inline-flex items-center justify-center rounded-lg bg-white px-3.5 py-2 text-sm font-medium text-brand-800 shadow focus-ring">Open an account</button>
+          <a href="#personal" class="inline-flex items-center justify-center rounded-lg border border-white/80 px-3.5 py-2 text-sm font-medium text-white/95 hover:bg-white/10 focus-ring">Explore personal banking</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Entry cards -->
+    <section class="py-8">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid gap-3 sm:grid-cols-3" data-animate>
+          <button onclick="openApply('personal-current')" class="text-left rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">Personal</div>
+            <div class="mt-1 font-semibold">Open a current account</div>
+            <p class="mt-1 text-[13px] text-slate-600 dark:text-zinc-400">Debit card, mobile wallet, fee-free ATMs.</p>
+          </button>
+          <button onclick="openApply('savings')" class="text-left rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">Savings</div>
+            <div class="mt-1 font-semibold">Start saving</div>
+            <p class="mt-1 text-[13px] text-slate-600 dark:text-zinc-400">Easy-access and fixed-term options.</p>
+          </button>
+          <button id="openEligibility" class="text-left rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800">
+            <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">Cards</div>
+            <div class="mt-1 font-semibold">Check credit card eligibility</div>
+            <p class="mt-1 text-[13px] text-slate-600 dark:text-zinc-400">Soft search — won’t affect your score.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal -->
+    <section id="personal" class="py-10">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-xl font-semibold">Personal banking</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Secure, simple and fair. FSCS protection up to £85,000.</p>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center gap-3 border-b border-slate-200 p-3.5 dark:border-zinc-800">
+              <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 8v2h18V8l-9-5Z"/><path d="M3 11h4v8H3zm7 0h4v8h-4zm7 0h4v8h-4z"/></svg>
+              <h3 class="font-semibold text-[15px]">Current Account</h3>
+            </div>
+            <div class="p-4 text-[13px] text-slate-600 dark:text-zinc-400">
+              Contactless debit, mobile wallet and real-time alerts.
+              <div class="mt-3"><button onclick="openApply('personal-current')" class="text-brand-700 font-medium hover:underline">Open now →</button></div>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center gap-3 border-b border-slate-200 p-3.5 dark:border-zinc-800">
+              <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4a6 6 0 0 0-6 6v2H4v8h16v-8h-2v-2a6 6 0 0 0-6-6Zm0 2a4 4 0 0 1 4 4v2H8v-2a4 4 0 0 1 4-4Z"/></svg>
+              <h3 class="font-semibold text-[15px]">Savings</h3>
+            </div>
+            <div class="p-4 text-[13px] text-slate-600 dark:text-zinc-400">
+              Easy-access or fixed-term with automatic round-ups.
+              <div class="mt-3"><button onclick="openApply('savings')" class="text-brand-700 font-medium hover:underline">Apply →</button></div>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center gap-3 border-b border-slate-200 p-3.5 dark:border-zinc-800">
+              <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M2 7a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v2H2V7Zm0 4h20v6a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-6Zm4 5h4v2H6v-2Z"/></svg>
+              <h3 class="font-semibold text-[15px]">Credit Cards</h3>
+            </div>
+            <div class="p-4 text-[13px] text-slate-600 dark:text-zinc-400">
+              Cash-back, travel and low-APR options with fraud protection.
+              <div class="mt-3"><button id="openEligibilityB" class="text-brand-700 font-medium hover:underline">Check eligibility →</button></div>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center gap-3 border-b border-slate-200 p-3.5 dark:border-zinc-800">
+              <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z"/><path d="M8 3h8v4H8z"/></svg>
+              <h3 class="font-semibold text-[15px]">Personal Loans</h3>
+            </div>
+            <div class="p-4 text-[13px] text-slate-600 dark:text-zinc-400">
+              Fixed rates, no origination fee and no prepayment penalty.
+              <div class="mt-3"><button onclick="openApply('personal-loan')" class="text-brand-700 font-medium hover:underline">Apply →</button></div>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center gap-3 border-b border-slate-200 p-3.5 dark:border-zinc-800">
+              <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3L12 3Z"/></svg>
+              <h3 class="font-semibold text-[15px]">Mortgages</h3>
+            </div>
+            <div class="p-4 text-[13px] text-slate-600 dark:text-zinc-400">
+              Clear steps and real-time updates from offer to completion.
+              <div class="mt-3"><button onclick="openApply('mortgage')" class="text-brand-700 font-medium hover:underline">Start application →</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business -->
+    <section id="business" class="py-10 bg-slate-50 dark:bg-zinc-950">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-xl font-semibold">Business banking</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Manage cash, take payments and finance growth.</p>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h18v4H3V7Zm0 6h10v4H3v-4Zm12 0h6v4h-6v-4Z"/></svg>
+                <div class="font-semibold">Business Accounts</div>
+              </div>
+              <button onclick="openApply('business-current')" class="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Open</button>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-400">Accounts with invoicing, multi-user controls and approvals.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v4H3V5Zm0 6h12v8H3v-8Zm14 0h4v8h-4v-8Z"/></svg>
+                <div class="font-semibold">Payments & POS</div>
+              </div>
+              <button onclick="openApply('payments-pos')" class="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Enquire</button>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-400">Take card payments online and in-store, reconcile fast.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M20 7H4a2 2 0 0 0-2 2v8h2v-2h16v2h2V9a2 2 0 0 0-2-2ZM4 13v-2h6v2H4Zm10 0v-2h6v2h-6Z"/></svg>
+                <div class="font-semibold">Loans & Lines</div>
+              </div>
+              <button onclick="openApply('business-loan')" class="rounded border border-slate-300 px-2 py-1 text-xs hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Apply</button>
+            </div>
+            <p class="mt-2 text-sm text-slate-600 dark:text-zinc-400">Working capital, equipment finance and SBA options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corporate (short) -->
+    <section id="corporate" class="py-10">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-xl font-semibold">Corporate banking</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Treasury, financing and trade solutions for larger organisations.</p>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="font-semibold">Treasury & Liquidity</div>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Receivables, payables and liquidity structures.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="font-semibold">Financing</div>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Term loans, RCFs and asset-based solutions.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+            <div class="font-semibold">Trade & Markets</div>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Trade finance, FX and simple markets access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branch finder (demo) -->
+    <section id="branch" class="py-10 bg-slate-50 dark:bg-zinc-950">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid items-center gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-2 dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+          <div>
+            <h3 class="text-lg font-semibold">Find a branch or ATM</h3>
+            <div class="mt-3 flex gap-2">
+              <input type="text" placeholder="Town or postcode" class="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+              <button class="rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:opacity-95">Search</button>
+            </div>
+            <p class="mt-2 text-xs text-slate-500 dark:text-zinc-400">Demo only. For help, <a href="#contact" class="underline">contact us</a>.</p>
+          </div>
+          <ul class="grid gap-2 text-sm">
+            <li class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">Extended hours at city branches</li>
+            <li class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">Cash & cheque machines nationwide</li>
+            <li class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">Mortgage & business specialists in-branch</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security" class="py-10">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" data-animate>
+          <div class="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+            <div class="flex items-center gap-3">
+              <svg class="h-7 w-7 text-brand-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V5l-8-3Zm0 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+              <div>
+                <h3 class="text-base font-semibold">Security you can count on</h3>
+                <p class="text-sm text-slate-600 dark:text-zinc-400">Biometric sign-in, transaction alerts and 24/7 fraud monitoring.</p>
+              </div>
+            </div>
+            <a href="#help" class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Visit Security Centre</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section id="help" class="py-10 bg-slate-50 dark:bg-zinc-950">
+      <div class="mx-auto max-w-6xl px-4">
+        <h2 class="text-xl font-semibold">How can we help?</h2>
+        <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <a class="rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" href="#contact">Lost or stolen card</a>
+          <a class="rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" href="#contact">Dispute a transaction</a>
+          <a class="rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm hover:shadow-card dark:bg-zinc-900 dark:border-zinc-800" href="#contact">Mortgage support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-10">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <h2 class="text-xl font-semibold">Talk to us</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Tell us what you need and we’ll connect you with the right team.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
+            <div class="text-sm font-semibold">General enquiries</div>
+            <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400"><a id="contactEmailLink" class="underline" href="#">Email us</a> · We reply within 1–2 business days.</p>
+            <div class="mt-4 text-sm">
+              <div class="font-semibold">Head office</div>
+              <p class="mt-1 text-slate-600 dark:text-zinc-400">London · Manchester · Birmingham · Glasgow</p>
+            </div>
+          </div>
+          <form id="contactForm" class="md:col-span-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800" novalidate>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="text-sm" for="name">Full name *</label>
+                <input id="name" name="name" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+              </div>
+              <div>
+                <label class="text-sm" for="email">Email *</label>
+                <input id="email" name="email" type="email" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+              </div>
+              <div>
+                <label class="text-sm" for="topic">Topic *</label>
+                <select id="topic" name="topic" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                  <option value="">Select…</option>
+                  <option>Personal banking</option>
+                  <option>Business banking</option>
+                  <option>Corporate banking</option>
+                  <option>Mortgages</option>
+                  <option>Cards</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-sm" for="phone">Phone (optional)</label>
+                <input id="phone" name="phone" class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-sm" for="message">Message *</label>
+                <textarea id="message" name="message" rows="5" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700"></textarea>
+              </div>
+              <div class="sm:col-span-2 flex items-start gap-2">
+                <input id="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-400 dark:border-zinc-700">
+                <label for="consent" class="text-xs text-slate-600 dark:text-zinc-400">I agree to the <a href="#" class="underline">privacy policy</a>.</label>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-3">
+              <button class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow hover:opacity-95" type="submit">Submit</button>
+              <div id="contactAlert" class="text-xs text-slate-500 dark:text-zinc-400" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 py-8 text-sm dark:border-zinc-800">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 md:grid-cols-4">
+      <div>
+        <div class="mb-2 flex items-center gap-2 font-semibold">
+          <span class="inline-flex h-7 w-7 items-center justify-center rounded border border-slate-300 bg-brand-700 text-white shadow dark:border-zinc-700" aria-hidden="true">AB</span>
+          <span>Amara Bank</span>
+        </div>
+        <p class="max-w-xs text-slate-600 dark:text-zinc-400">A universal bank for people, businesses and institutions.</p>
+        <div class="mt-2 text-[11px] text-slate-500 dark:text-zinc-500">Member FDIC · Equal Housing Lender</div>
+      </div>
+      <div>
+        <div class="mb-2 font-semibold">Bank</div>
+        <ul class="space-y-1 text-slate-600 dark:text-zinc-400">
+          <li><a href="#personal" class="hover:underline">Personal</a></li>
+          <li><a href="#business" class="hover:underline">Business</a></li>
+          <li><a href="#corporate" class="hover:underline">Corporate</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mb-2 font-semibold">Support</div>
+        <ul class="space-y-1 text-slate-600 dark:text-zinc-400">
+          <li><a href="#help" class="hover:underline">Help & FAQs</a></li>
+          <li><a href="#security" class="hover:underline">Security Centre</a></li>
+          <li><a href="#branch" class="hover:underline">Branch & ATM</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mb-2 font-semibold">Legal</div>
+        <ul class="space-y-1 text-slate-600 dark:text-zinc-400">
+          <li><a href="#" class="hover:underline">Privacy</a></li>
+          <li><a href="#" class="hover:underline">Terms</a></li>
+          <li><a href="#" class="hover:underline">Regulatory</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mx-auto mt-6 max-w-6xl px-4 text-xs text-slate-500 dark:text-zinc-500">
+      © <span id="year"></span> Amara Bank. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Search overlay -->
+  <div id="searchDialog" class="invisible fixed inset-0 z-[100] grid place-items-center bg-black/50 opacity-0 transition dark:bg-black/70" aria-hidden="true">
+    <div class="w-[min(96%,680px)] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl dark:bg-zinc-900 dark:border-zinc-800" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="flex items-center gap-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <h2 id="searchTitle" class="sr-only">Search</h2>
+        <input id="searchInput" placeholder="Search personal, business, corporate…" class="w-full bg-transparent p-2 outline-none text-sm" aria-controls="searchResults" aria-describedby="searchCount" />
+        <button id="closeSearch" class="rounded p-2 hover:bg-slate-100 dark:hover:bg-zinc-800" aria-label="Close">✕</button>
+      </div>
+      <div id="searchCount" class="mt-2 text-xs text-slate-500 dark:text-zinc-400" aria-live="polite"></div>
+      <ul id="searchResults" class="mt-2 max-h-64 overflow-auto divide-y divide-slate-200 text-sm dark:divide-zinc-800" role="list"></ul>
+    </div>
+  </div>
+
+  <!-- Apply Wizard -->
+  <div id="applyDialog" class="invisible fixed inset-0 z-[120] grid place-items-center bg-black/60 opacity-0 transition dark:bg-black/70" aria-hidden="true">
+    <div class="w-[min(96%,780px)] rounded-2xl border border-slate-200 bg-white shadow-2xl dark:bg-zinc-900 dark:border-zinc-800" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+      <div class="flex items-center justify-between border-b border-slate-200 p-3.5 dark:border-zinc-800">
+        <h2 id="applyTitle" class="text-base font-semibold">Open an account</h2>
+        <button id="applyClose" class="rounded p-2 hover:bg-slate-100 dark:hover:bg-zinc-800" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Progress -->
+      <div class="px-4 pt-3">
+        <div class="flex items-center gap-2 text-xs">
+          <div class="grow rounded-full bg-slate-200 dark:bg-zinc-800">
+            <div id="applyProgress" class="h-1.5 w-1/4 rounded-full bg-brand-600"></div>
+          </div>
+          <span id="applyStepLabel" class="text-slate-500 dark:text-zinc-400">Step 1 of 4</span>
+        </div>
+      </div>
+
+      <form id="applyForm" class="px-4 py-4 text-sm">
+        <!-- STEP 1: Product -->
+        <section data-step="1" class="step">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-[:checked]:border-brand-600 dark:border-zinc-800">
+              <input type="radio" name="product" value="personal-current" class="peer" required />
+              <div>
+                <div class="font-semibold">Personal current account</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Debit card · Mobile wallet · FSCS protection</div>
+              </div>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-[:checked]:border-brand-600 dark:border-zinc-800">
+              <input type="radio" name="product" value="savings" class="peer" />
+              <div>
+                <div class="font-semibold">Savings</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Easy-access or fixed-term</div>
+              </div>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-[:checked]:border-brand-600 dark:border-zinc-800">
+              <input type="radio" name="product" value="credit-card" class="peer" />
+              <div>
+                <div class="font-semibold">Credit card</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Cash-back · Travel · Low APR</div>
+              </div>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-[:checked]:border-brand-600 dark:border-zinc-800">
+              <input type="radio" name="product" value="business-current" class="peer" />
+              <div>
+                <div class="font-semibold">Business current account</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Payments · Invoicing · Multi-user</div>
+              </div>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-[:checked]:border-brand-600 dark:border-zinc-800">
+              <input type="radio" name="product" value="mortgage" class="peer" />
+              <div>
+                <div class="font-semibold">Mortgage</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Purchase or remortgage</div>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- STEP 2: Applicant details -->
+        <section data-step="2" class="step hidden">
+          <div id="personalFields" class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="text-xs" for="firstName">First name *</label>
+              <input id="firstName" name="firstName" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="lastName">Last name *</label>
+              <input id="lastName" name="lastName" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="dob">Date of birth *</label>
+              <input id="dob" name="dob" type="date" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="emailApply">Email *</label>
+              <input id="emailApply" name="emailApply" type="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+          </div>
+
+          <div id="businessFields" class="mt-2 hidden grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="text-xs" for="company">Company name *</label>
+              <input id="company" name="company" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="reg">Company number *</label>
+              <input id="reg" name="reg" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: Address & ID -->
+        <section data-step="3" class="step hidden">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label class="text-xs" for="addr1">Address line 1 *</label>
+              <input id="addr1" name="addr1" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="city">Town/City *</label>
+              <input id="city" name="city" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="text-xs" for="postcode">Postcode *</label>
+                <span id="pcError" class="text-[11px] text-rose-600 hidden" role="alert">Enter a valid UK postcode (e.g. SW1A 1AA)</span>
+              </div>
+              <input id="postcode" name="postcode" inputmode="text" required
+                     autocomplete="postal-code"
+                     class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700"
+                     aria-describedby="pcError" />
+            </div>
+            <div>
+              <label class="text-xs" for="idType">ID type *</label>
+              <select id="idType" name="idType" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Passport</option>
+                <option>Driving licence</option>
+                <option>National ID</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs" for="idFile">Upload ID (demo) *</label>
+              <input id="idFile" name="idFile" type="file" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-1.5 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div class="sm:col-span-2 flex items-start gap-2">
+              <input id="tcs" type="checkbox" required class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-400 dark:border-zinc-700">
+              <label for="tcs" class="text-xs text-slate-700 dark:text-zinc-300">I confirm my details are correct and agree to the <a href="#" class="underline">terms</a>. A soft credit check may be performed.</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: Review -->
+        <section data-step="4" class="step hidden">
+          <div class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">
+            <div class="text-xs text-slate-500 dark:text-zinc-400 mb-2">Please review your details:</div>
+            <pre id="reviewBox" class="whitespace-pre-wrap text-[12px]"></pre>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-zinc-800">
+          <button type="button" id="applyBack" class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Back</button>
+          <div class="flex items-center gap-2">
+            <div id="applyHint" class="text-xs text-slate-500 dark:text-zinc-400"></div>
+            <button type="button" id="applyNext" class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:opacity-95">Next</button>
+            <button type="submit" id="applySubmit" class="hidden rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:opacity-95">Submit application</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Credit Eligibility -->
+  <div id="eligDialog" class="invisible fixed inset-0 z-[130] grid place-items-center bg-black/60 opacity-0 transition dark:bg-black/70" aria-hidden="true">
+    <div class="w-[min(96%,780px)] rounded-2xl border border-slate-200 bg-white shadow-2xl dark:bg-zinc-900 dark:border-zinc-800" role="dialog" aria-modal="true" aria-labelledby="eligTitle">
+      <div class="flex items-center justify-between border-b border-slate-200 p-3.5 dark:border-zinc-800">
+        <h2 id="eligTitle" class="text-base font-semibold">Credit card — Check eligibility (soft search)</h2>
+        <button id="eligClose" class="rounded p-2 hover:bg-slate-100 dark:hover:bg-zinc-800" aria-label="Close">✕</button>
+      </div>
+
+      <div class="px-4 pt-3">
+        <div class="flex items-center gap-2 text-xs">
+          <div class="grow rounded-full bg-slate-200 dark:bg-zinc-800">
+            <div id="eligProgress" class="h-1.5 w-1/3 rounded-full bg-brand-600"></div>
+          </div>
+          <span id="eligStepLabel" class="text-slate-500 dark:text-zinc-400">Step 1 of 3</span>
+        </div>
+      </div>
+
+      <form id="eligForm" class="px-4 py-4 text-sm">
+        <!-- Step 1 -->
+        <section data-step="1" class="e-step">
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="sm:col-span-1">
+              <label class="text-xs" for="eFirst">First name *</label>
+              <input id="eFirst" name="first" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="text-xs" for="eLast">Last name *</label>
+              <input id="eLast" name="last" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div class="sm:col-span-1">
+              <label class="text-xs" for="eDob">Date of birth *</label>
+              <input id="eDob" name="dob" type="date" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs" for="eEmail">Email *</label>
+              <input id="eEmail" name="email" type="email" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="eAddrYears">Years at current address *</label>
+              <input id="eAddrYears" name="addrYears" type="number" min="0" step="0.5" required placeholder="e.g. 3" class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="eElectoral">On the electoral roll at this address? *</label>
+              <select id="eElectoral" name="electoral" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs" for="eResident3">UK resident for 3+ years? *</label>
+              <select id="eResident3" name="resident3" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section data-step="2" class="e-step hidden">
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label class="text-xs" for="eEmployment">Employment status *</label>
+              <select id="eEmployment" name="employment" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Employed</option>
+                <option>Self-employed</option>
+                <option>Student</option>
+                <option>Unemployed</option>
+                <option>Retired</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs" for="eIncome">Annual gross income (£) *</label>
+              <input id="eIncome" name="income" type="number" min="0" step="100" required placeholder="e.g. 32000" class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="eHousing">Monthly housing cost (£) *</label>
+              <input id="eHousing" name="housing" type="number" min="0" step="10" required placeholder="rent/mortgage" class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="eCreditCommit">Monthly credit commitments (£) *</label>
+              <input id="eCreditCommit" name="creditCommit" type="number" min="0" step="10" required placeholder="loans/cards" class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700" />
+            </div>
+            <div>
+              <label class="text-xs" for="eMissed">Any missed payments in last 12 months? *</label>
+              <select id="eMissed" name="missed" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs" for="eCcj">CCJ, IVA or bankruptcy on record? *</label>
+              <select id="eCcj" name="ccj" required class="mt-1 w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 outline-none focus:ring-2 focus:ring-brand-400 dark:border-zinc-700">
+                <option value="">Select…</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 flex items-start gap-2 mt-1">
+              <input id="eConsent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-400 dark:border-zinc-700">
+              <label for="eConsent" class="text-xs text-slate-700 dark:text-zinc-300">I agree to a soft search with credit reference agencies. This won’t affect my credit score.</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Result -->
+        <section data-step="3" class="e-step hidden">
+          <div id="eligProcessing" class="rounded-lg border border-slate-200 p-4 dark:border-zinc-800">
+            <div class="flex items-center gap-3">
+              <div class="h-6 w-6 rounded-full border-2 border-slate-300 border-t-brand-700 animate-spin dark:border-zinc-700" aria-hidden="true"></div>
+              <div>
+                <div class="font-medium">Running soft eligibility check…</div>
+                <div class="text-xs text-slate-500 dark:text-zinc-400" id="eligLive" role="status" aria-live="polite">Checking income, affordability and credit history.</div>
+              </div>
+            </div>
+          </div>
+          <div id="eligResult" class="hidden mt-3 rounded-lg border border-slate-200 p-4 dark:border-zinc-800"></div>
+        </section>
+
+        <!-- Actions -->
+        <div class="mt-4 flex items-center justify-between border-t border-slate-200 pt-3 dark:border-zinc-800">
+          <button type="button" id="eligBack" class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Back</button>
+          <div class="flex items-center gap-2">
+            <div id="eligHint" class="text-xs text-slate-500 dark:text-zinc-400"></div>
+            <button type="button" id="eligNext" class="rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:opacity-95">Next</button>
+            <button type="button" id="eligRun" class="hidden rounded bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:opacity-95">Run check</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cookie banner -->
+  <div id="cookieBanner" class="fixed inset-x-0 bottom-3 z-[100] mx-auto hidden w-[95%] max-w-4xl rounded-2xl border border-slate-200 bg-white p-3.5 shadow-lg dark:border-zinc-800 dark:bg-zinc-900" role="region" aria-label="Cookie banner">
+    <div class="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+      <p class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300">We use essential cookies to make this site work. No tracking. <a href="#" class="underline">Learn more</a>.</p>
+      <div class="flex gap-2">
+        <button id="cookieDecline" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800">Decline</button>
+        <button id="cookieAccept" class="rounded-lg bg-brand-700 px-3 py-1.5 text-sm font-medium text-white shadow hover:opacity-95">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ====================== THEME TOGGLE ====================== */
+    const THEME_KEY='color-theme';
+    function setTheme(dark){
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem(THEME_KEY, dark?'dark':'light');
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', dark ? '#000000' : '#990f0f');
+      // update toggle visuals
+      const pressed = dark ? 'true':'false';
+      [document.getElementById('themeToggle'), document.getElementById('themeToggle2'), document.getElementById('themeToggleMobile')]
+        .filter(Boolean).forEach(btn => btn.setAttribute('aria-pressed', pressed));
+      const icon = dark ? '☀️' : '🌙';
+      const i1 = document.getElementById('themeIcon'); if (i1) i1.textContent = icon;
+      const i2 = document.getElementById('themeIcon2'); if (i2) i2.textContent = icon;
+    }
+    function toggleTheme(){ setTheme(!document.documentElement.classList.contains('dark')); }
+    document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggle2')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
+    // init toggle state
+    setTheme(document.documentElement.classList.contains('dark'));
+
+    /* ====================== BASIC UTILITIES ====================== */
+    const CONTACT_EMAIL = 'hello@amarabank.co';
+    document.getElementById('contactEmailLink').href = `mailto:${CONTACT_EMAIL}`;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const qs = (sel, root=document)=>root.querySelector(sel);
+    const qsa = (sel, root=document)=>Array.from(root.querySelectorAll(sel));
+    const show = el => el.classList.remove('hidden');
+    const hide = el => el.classList.add('hidden');
+    const openLayer = (dlg)=>{ dlg.classList.remove('invisible','opacity-0'); dlg.removeAttribute('aria-hidden'); };
+    const closeLayer = (dlg)=>{ dlg.classList.add('opacity-0'); dlg.setAttribute('aria-hidden','true'); setTimeout(()=>dlg.classList.add('invisible'),160); };
+
+    /* ====================== LOGIN MENU ====================== */
+    const loginBtn = qs('#loginBtn');
+    const loginMenu = qs('#loginMenu');
+    function openLogin(){ loginMenu.classList.remove('invisible','opacity-0'); loginBtn?.setAttribute('aria-expanded','true'); }
+    function closeLogin(){ loginMenu.classList.add('opacity-0'); loginBtn?.setAttribute('aria-expanded','false'); setTimeout(()=>loginMenu.classList.add('invisible'),120); }
+    loginBtn?.addEventListener('click', (e)=>{ e.stopPropagation(); loginMenu.classList.contains('invisible')?openLogin():closeLogin(); });
+    document.addEventListener('click', (e)=>{ if (loginMenu && !loginMenu.contains(e.target) && e.target!==loginBtn) closeLogin(); });
+
+    /* ====================== MOBILE NAV ====================== */
+    const mobileOpen = qs('#mobileOpen');
+    const mobileClose = qs('#mobileClose');
+    const mobileNav = qs('#mobileNav');
+    function openNav(){ openLayer(mobileNav); mobileNav.querySelector('aside').classList.remove('translate-x-full'); mobileNav.removeAttribute('aria-hidden'); mobileOpen?.setAttribute('aria-expanded','true'); }
+    function closeNav(){ mobileNav.classList.add('opacity-0'); mobileNav.querySelector('aside').classList.add('translate-x-full'); mobileNav.setAttribute('aria-hidden','true'); mobileOpen?.setAttribute('aria-expanded','false'); setTimeout(()=> mobileNav.classList.add('invisible'), 180); }
+    mobileOpen?.addEventListener('click', openNav);
+    mobileClose?.addEventListener('click', closeNav);
+    mobileNav?.addEventListener('click', (e)=>{ if(e.target===mobileNav.firstElementChild) closeNav(); });
+
+    /* ====================== SEARCH ====================== */
+    const searchDlg = qs('#searchDialog');
+    const openSearch = ()=>{ openLayer(searchDlg); setTimeout(()=> qs('#searchInput').focus(), 20); };
+    const closeSearch = ()=> closeLayer(searchDlg);
+    qs('#openSearch')?.addEventListener('click', openSearch);
+    qs('#openSearch2')?.addEventListener('click', openSearch);
+    qs('#closeSearch')?.addEventListener('click', closeSearch);
+    searchDlg?.addEventListener('click', (e)=>{ if (e.target===searchDlg) closeSearch(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='k' && (e.metaKey||e.ctrlKey)) { e.preventDefault(); openSearch(); } if(e.key==='Escape') closeSearch(); });
+
+    const index = [
+      {t:'Open current account',url:'#',k:'personal current account debit atm',action:()=>openApply('personal-current')},
+      {t:'Savings',url:'#',k:'savings interest isa',action:()=>openApply('savings')},
+      {t:'Business account',url:'#',k:'business account',action:()=>openApply('business-current')},
+      {t:'Mortgages',url:'#',k:'mortgage home lending',action:()=>openApply('mortgage')},
+      {t:'Credit card eligibility',url:'#',k:'card credit soft search eligibility',action:()=>openEligibility()},
+      {t:'Security Centre',url:'#security',k:'security fraud'},
+      {t:'Branch & ATM',url:'#branch',k:'branch atm location'},
+      {t:'Contact',url:'#contact',k:'support email help'}
+    ];
+    const resultsEl = qs('#searchResults');
+    const countEl = qs('#searchCount');
+    qs('#searchInput')?.addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      const hits = q ? index.filter(x => (x.t+' '+x.k).toLowerCase().includes(q)) : [];
+      resultsEl.innerHTML = hits.map((h,i)=>`<li class='py-2'><a class='block rounded px-2 py-2 hover:bg-slate-50 dark:hover:bg-zinc-800' href='${h.url}' data-hit='${i}'>${h.t}</a></li>`).join('');
+      countEl.textContent = q ? `${hits.length} result${hits.length===1?'':'s'} for “${e.target.value}”` : '';
+      resultsEl.querySelectorAll('a').forEach(a => a.addEventListener('click',(ev)=>{
+        ev.preventDefault();
+        const hit = index[Number(a.dataset.hit)];
+        closeSearch();
+        if (hit.action) hit.action(); else location.hash = hit.url;
+      }));
+    });
+
+    /* ====================== ENTRY ANIMATIONS ====================== */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach((e)=>{ if(e.isIntersecting){ e.target.classList.add('animate-fadeUp'); e.target.style.opacity=1; io.unobserve(e.target);} });
+      }, { threshold: .12 });
+      qsa('[data-animate]').forEach(el=>{ el.style.opacity=0; io.observe(el); });
+    }
+
+    /* ====================== COOKIE BANNER ====================== */
+    const cookieBanner = qs('#cookieBanner');
+    if (!localStorage.getItem('cookie-consent')) cookieBanner.classList.remove('hidden');
+    qs('#cookieAccept')?.addEventListener('click', ()=>{ localStorage.setItem('cookie-consent','accepted'); cookieBanner.classList.add('hidden'); });
+    qs('#cookieDecline')?.addEventListener('click', ()=>{ localStorage.setItem('cookie-consent','declined'); cookieBanner.classList.add('hidden'); });
+
+    /* ====================== APPLY WIZARD ====================== */
+    const applyDlg = qs('#applyDialog');
+    const applyClose = qs('#applyClose');
+    const applyForm = qs('#applyForm');
+    const backBtn = qs('#applyBack');
+    const nextBtn = qs('#applyNext');
+    const submitBtn = qs('#applySubmit');
+    const progress = qs('#applyProgress');
+    const stepLabel = qs('#applyStepLabel');
+    const hint = qs('#applyHint');
+    const reviewBox = qs('#reviewBox');
+    const pcInput = qs('#postcode');
+    const pcError = qs('#pcError');
+    let currentStep = 1;
+
+    // UK Postcode validation & formatting
+    function normalizePostcode(v){
+      return v.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(.*)([0-9][A-Z]{2})$/, '$1 $2').trim();
+    }
+    function isValidUKPostcode(v){
+      const s = v.toUpperCase().trim();
+      const re = /^(GIR 0AA|[A-PR-UWYZ][A-HK-Y]?[0-9][0-9A-HJKPSTUW]? [0-9][ABD-HJLNP-UW-Z]{2})$/i;
+      return re.test(normalizePostcode(s));
+    }
+    pcInput?.addEventListener('blur', ()=>{
+      if (!pcInput.value) return;
+      pcInput.value = normalizePostcode(pcInput.value);
+      const ok = isValidUKPostcode(pcInput.value);
+      pcInput.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      pcError.classList.toggle('hidden', ok);
+    });
+    function requireValidPostcode(){
+      if (!pcInput) return true;
+      pcInput.value = normalizePostcode(pcInput.value || '');
+      const ok = isValidUKPostcode(pcInput.value);
+      pcInput.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      pcError.classList.toggle('hidden', ok);
+      if (!ok) pcInput.focus();
+      return ok;
+    }
+
+    function setStep(n){
+      currentStep = n;
+      qsa('#applyForm .step').forEach(s => s.classList.add('hidden'));
+      qs(`#applyForm .step[data-step="${n}"]`).classList.remove('hidden');
+      progress.style.width = (n*25)+'%';
+      stepLabel.textContent = `Step ${n} of 4`;
+      backBtn.disabled = (n===1);
+      nextBtn.classList.toggle('hidden', n===4);
+      submitBtn.classList.toggle('hidden', n!==4);
+      hint.textContent = (n===1?'Choose a product':n===2?'Your details':n===3?'Address & ID':'Review & submit');
+      const product = (new FormData(applyForm)).get('product') || '';
+      const isBiz = product.includes('business');
+      qs('#businessFields').classList.toggle('hidden', !isBiz);
+      qs('#company').required = isBiz;
+      qs('#reg').required = isBiz;
+    }
+
+    function openApply(presetProduct){
+      openLayer(applyDlg);
+      if (presetProduct) {
+        const r = applyForm.querySelector(`input[name="product"][value="${presetProduct}"]`);
+        if (r) { r.checked = true; }
+      }
+      setStep(1);
+    }
+    window.openApply = openApply;
+
+    function closeApply(){
+      closeLayer(applyDlg);
+      applyForm.reset();
+      pcError?.classList.add('hidden');
+      setStep(1);
+    }
+    applyClose.addEventListener('click', closeApply);
+    applyDlg.addEventListener('click', (e)=>{ if (e.target===applyDlg) closeApply(); });
+
+    nextBtn.addEventListener('click', ()=>{
+      const section = qs(`.step[data-step="${currentStep}"]`, applyForm);
+      const inputs = Array.from(section.querySelectorAll('input,select,textarea')).filter(i=>i.hasAttribute('required'));
+      for (const i of inputs){
+        if ((i.type==='radio' && !section.querySelector(`input[name="${i.name}"]:checked`)) || (!i.value && i.type!=='file')) { i.focus(); return; }
+      }
+      // extra: validate postcode on step 3
+      if (currentStep===3 && !requireValidPostcode()) return;
+
+      if (currentStep===3){
+        const data = Object.fromEntries(new FormData(applyForm).entries());
+        const safe = {
+          Product: data.product,
+          Name: (data.firstName||'')+' '+(data.lastName||''),
+          DOB: data.dob || '—',
+          Email: data.emailApply || '—',
+          Company: data.company || '—',
+          'Company No.': data.reg || '—',
+          Address: `${data.addr1||''}, ${data.city||''} ${data.postcode||''}`,
+          'ID type': data.idType || '—',
+          'ID file': (applyForm.querySelector('#idFile')?.files?.[0]?.name || '—')
+        };
+        reviewBox.textContent = Object.entries(safe).map(([k,v])=>`${k}: ${v}`).join('\n');
+      }
+      setStep(Math.min(4,currentStep+1));
+    });
+
+    backBtn.addEventListener('click', ()=> setStep(Math.max(1,currentStep-1)));
+
+    applyForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if (!requireValidPostcode()) return;
+      const data = Object.fromEntries(new FormData(applyForm).entries());
+      const ref = `AB-${Date.now().toString().slice(-8)}`;
+      const summary = {
+        reference: ref,
+        submittedAt: new Date().toISOString(),
+        product: data.product,
+        applicant: {
+          firstName: data.firstName||null,
+          lastName: data.lastName||null,
+          dob: data.dob||null,
+          email: data.emailApply||null,
+          company: data.company||null,
+          reg: data.reg||null,
+          address: { line1: data.addr1||null, city: data.city||null, postcode: data.postcode||null },
+          idType: data.idType||null
+        }
+      };
+      const all = JSON.parse(localStorage.getItem('applications')||'[]');
+      all.push(summary); localStorage.setItem('applications', JSON.stringify(all));
+
+      applyForm.innerHTML = `
+        <div class="p-6 text-center">
+          <div class="mx-auto mb-3 h-10 w-10 rounded-full bg-brand-600 text-white grid place-items-center">✓</div>
+          <h3 class="text-lg font-semibold">Application submitted</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">Your reference number is <span class="font-semibold">${ref}</span>. We’ve emailed you next steps (demo).</p>
+          <div class="mt-4 flex items-center justify-center gap-2">
+            <a id="dlSummary" class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800" href="#">Download summary</a>
+            <a class="rounded bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:opacity-95" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Application '+ref)}&body=${encodeURIComponent('My reference: '+ref)}">Email us</a>
+            <button class="rounded px-3 py-2 text-sm underline" onclick="location.reload()">Done</button>
+          </div>
+        </div>
+      `;
+      setTimeout(()=>{
+        const blob = new Blob([JSON.stringify(summary,null,2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = qs('#dlSummary');
+        a.href = url; a.download = `amara-application-${ref}.json`;
+      }, 0);
+    });
+
+    applyForm.addEventListener('change', (e)=>{
+      if (e.target.name==='product') setStep(currentStep);
+    });
+
+    /* ====================== CREDIT ELIGIBILITY ====================== */
+    const eligDlg = qs('#eligDialog');
+    const eligClose = qs('#eligClose');
+    const eligForm = qs('#eligForm');
+    const eBack = qs('#eligBack');
+    const eNext = qs('#eligNext');
+    const eRun  = qs('#eligRun');
+    const eProgress = qs('#eligProgress');
+    const eLabel = qs('#eligStepLabel');
+    const eHint  = qs('#eligHint');
+    const eProcessing = qs('#eligProcessing');
+    const eResult = qs('#eligResult');
+    const eLive = qs('#eligLive');
+    let eStep = 1;
+
+    function setEStep(n){
+      eStep = n;
+      qsa('#eligForm .e-step').forEach(s => s.classList.add('hidden'));
+      qs(`#eligForm .e-step[data-step="${n}"]`).classList.remove('hidden');
+      eProgress.style.width = (n*33.333)+'%';
+      eLabel.textContent = `Step ${n} of 3`;
+      eBack.disabled = (n===1);
+      eNext.classList.toggle('hidden', n!==1 && n!==2);
+      eRun.classList.toggle('hidden', n!==3);
+      eHint.textContent = (n===1?'About you':n===2?'Finances & credit history':'Soft search result');
+    }
+
+    function openEligibility(){
+      openLayer(eligDlg);
+      setEStep(1);
+      eligForm.reset();
+      hide(eResult);
+      show(eProcessing);
+      eProcessing.classList.remove('hidden');
+    }
+    window.openEligibility = openEligibility;
+
+    function closeEligibility(){ closeLayer(eligDlg); }
+    eligClose.addEventListener('click', closeEligibility);
+    eligDlg.addEventListener('click', (e)=>{ if (e.target===eligDlg) closeEligibility(); });
+    qs('#openEligibility')?.addEventListener('click', openEligibility);
+    qs('#openEligibilityB')?.addEventListener('click', openEligibility);
+
+    eNext.addEventListener('click', ()=>{
+      const section = qs(`.e-step[data-step="${eStep}"]`, eligForm);
+      const inputs = Array.from(section.querySelectorAll('input,select')).filter(i=>i.hasAttribute('required'));
+      for (const i of inputs){
+        if (!i.value) { i.focus(); return; }
+      }
+      // extra validation: age >= 18
+      if (eStep===1){
+        const dob = new Date(qs('#eDob').value);
+        if (isNaN(dob)){ qs('#eDob').focus(); return; }
+        const age = (Date.now() - dob.getTime()) / (365.25*24*3600*1000);
+        if (age < 18){ alert('You must be at least 18 to apply for credit.'); qs('#eDob').focus(); return; }
+      }
+      setEStep(Math.min(3,eStep+1));
+    });
+
+    eBack.addEventListener('click', ()=> setEStep(Math.max(1,eStep-1)));
+
+    function evaluateEligibility(data){
+      let score = 50;
+      const reasons = [];
+      if (data.ccj === 'Yes') {
+        return { eligible:false, score:0, band:'decline', reasons:['We can’t offer credit if you have a recent CCJ, IVA or bankruptcy on record.'] };
+      }
+      if (data.income >= 40000) score += 25;
+      else if (data.income >= 25000) score += 15;
+      else if (data.income >= 18000) score += 5;
+      else { score -= 15; reasons.push('Income below our minimum for this card.'); }
+
+      const emp = data.employment;
+      if (emp === 'Employed') score += 10;
+      else if (emp === 'Self-employed') score += 5;
+      else if (emp === 'Student') score -= 5;
+      else if (emp === 'Retired') score -= 5;
+      else if (emp === 'Unemployed') { score -= 20; reasons.push('Current employment status may not meet our criteria.'); }
+
+      if (data.addrYears >= 3) score += 5;
+      else if (data.addrYears < 1) { score -= 10; reasons.push('Less than 1 year at current address.'); }
+
+      if (data.electoral === 'Yes') score += 8;
+      else { score -= 8; reasons.push('Not registered on the electoral roll at current address.'); }
+
+      if (data.resident3 !== 'Yes') { score -= 15; reasons.push('Less than 3 years UK residency.'); }
+
+      if (data.missed === 'Yes') { score -= 15; reasons.push('Recent missed payments reported.'); }
+      else score += 5;
+
+      const monthlyIncome = data.income / 12;
+      const commitments = data.housing + data.creditCommit;
+      const ratio = monthlyIncome > 0 ? commitments / monthlyIncome : 1;
+      if (ratio < 0.4) score += 15;
+      else if (ratio < 0.6) score += 5;
+      else if (ratio > 0.75) { score -= 15; reasons.push('High existing commitments relative to income.'); }
+
+      let eligible = false, band='borderline';
+      if (score >= 75) { eligible = true; band='good'; }
+      else if (score >= 60) { eligible = true; band='fair'; }
+      else { eligible = false; band='decline'; }
+
+      return { eligible, score, band, reasons };
+    }
+
+    qs('#eligRun')?.addEventListener('click', ()=>{
+      const dataObj = Object.fromEntries(new FormData(eligForm).entries());
+      if (!qs('#eConsent').checked){ alert('Please agree to the soft search to continue.'); return; }
+      const dob = new Date(dataObj.dob);
+      const age = (Date.now() - dob.getTime()) / (365.25*24*3600*1000);
+      if (age < 18){ alert('You must be at least 18 to apply for credit.'); setEStep(1); return; }
+
+      const payload = {
+        first: (dataObj.first||'').trim(),
+        last: (dataObj.last||'').trim(),
+        dob: dataObj.dob,
+        email: (dataObj.email||'').trim(),
+        addrYears: parseFloat(dataObj.addrYears||'0'),
+        electoral: dataObj.electoral,
+        resident3: dataObj.resident3,
+        employment: dataObj.employment,
+        income: Number(dataObj.income||0),
+        housing: Number(dataObj.housing||0),
+        creditCommit: Number(dataObj.creditCommit||0),
+        missed: dataObj.missed,
+        ccj: dataObj.ccj
+      };
+      if ([payload.income,payload.housing,payload.creditCommit].some(n=>n<0)){
+        alert('Values cannot be negative.'); return;
+      }
+
+      hide(eResult);
+      show(eProcessing);
+      eLive.textContent = 'Checking income, affordability and credit history…';
+
+      setTimeout(()=>{
+        const decision = evaluateEligibility(payload);
+
+        let html = '';
+        if (decision.eligible){
+          const baseLimit = Math.min(7500, Math.max(500, Math.round(((decision.score-60)/40)*4500 + 500)));
+          const limitLow = Math.max(500, Math.round(baseLimit*0.8));
+          const limitHigh = Math.max(limitLow+100, Math.round(baseLimit*1.2));
+          const apr = decision.band==='good' ? '12.9%–19.9% APR (representative)' : '19.9%–29.9% APR (representative)';
+          html += `
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 grid place-items-center rounded-full bg-emerald-600 text-white">✓</div>
+              <div>
+                <div class="font-semibold">You’re eligible</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Soft search only — your credit score is unaffected.</div>
+              </div>
+            </div>
+            <div class="mt-3 grid gap-2 sm:grid-cols-3">
+              <div class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-zinc-400">Indicative limit</div>
+                <div class="font-semibold mt-1">£${limitLow.toLocaleString()} – £${limitHigh.toLocaleString()}</div>
+              </div>
+              <div class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-zinc-400">Rate guide</div>
+                <div class="font-semibold mt-1">${apr}</div>
+              </div>
+              <div class="rounded-lg border border-slate-200 p-3 dark:border-zinc-800">
+                <div class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-zinc-400">Score</div>
+                <div class="font-semibold mt-1">${decision.score}</div>
+              </div>
+            </div>
+            <div class="mt-3 text-xs text-slate-500 dark:text-zinc-400">Subject to full application, identity verification and affordability checks.</div>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <button class="rounded bg-brand-700 px-3 py-2 text-sm font-medium text-white hover:opacity-95" onclick="closeEligibility(); openApply('credit-card')">Proceed to full application</button>
+              <a id="dlElig" class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800" href="#">Download decision</a>
+              <button class="rounded px-3 py-2 text-sm underline" onclick="openEligibility()">Start over</button>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 grid place-items-center rounded-full bg-rose-600 text-white">!</div>
+              <div>
+                <div class="font-semibold">Not eligible at this time</div>
+                <div class="text-xs text-slate-600 dark:text-zinc-400">Soft search only — your credit score is unaffected.</div>
+              </div>
+            </div>
+            <ul class="mt-3 list-disc pl-5 text-sm text-slate-700 dark:text-zinc-300">
+              ${decision.reasons.map(r=>`<li>${r}</li>`).join('')}
+            </ul>
+            <div class="mt-3 text-xs text-slate-500 dark:text-zinc-400">Tip: Improving your credit history, registering on the electoral roll, or reducing commitments can help.</div>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <button class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800" onclick="openEligibility()">Try again</button>
+              <a id="dlElig" class="rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50 dark:border-zinc-700 dark:hover:bg-zinc-800" href="#">Download decision</a>
+            </div>
+          `;
+        }
+
+        eResult.innerHTML = html;
+
+        setTimeout(()=>{
+          const ref = `AB-ELIG-${Date.now().toString().slice(-7)}`;
+          const out = {
+            reference: ref,
+            checkedAt: new Date().toISOString(),
+            decision
+          };
+          const blob = new Blob([JSON.stringify(out,null,2)], {type:'application/json'});
+          const url = URL.createObjectURL(blob);
+          const a = qs('#dlElig', eResult);
+          if (a){ a.href = url; a.download = `amara-eligibility-${ref}.json`; }
+          const all = JSON.parse(localStorage.getItem('eligibility')||'[]'); all.push(out);
+          localStorage.setItem('eligibility', JSON.stringify(all));
+        }, 0);
+
+        hide(eProcessing);
+        show(eResult);
+      }, 1200);
+    });
+
+    /* ====================== CONTACT FORM (demo) ====================== */
+    qs('#contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      qs('#contactAlert').textContent = 'Thanks — your message has been received (demo).';
+      e.target.reset();
+    });
+
+    /* ====================== KEYBOARD ESC ====================== */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Escape'){
+        if (!qs('#applyDialog').classList.contains('invisible')) closeApply();
+        if (!qs('#eligDialog').classList.contains('invisible')) closeEligibility();
+        if (!qs('#searchDialog').classList.contains('invisible')) closeSearch();
+        if (!qs('#mobileNav').classList.contains('invisible')) closeNav();
+      }
+    });
+  </script>
+</body>
+</html>
